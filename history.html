@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riwayat Transaksi</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>body{font-family:Poppins, sans-serif;padding:1rem;background:#f8f9fa}</style>
+</head>
+<body>
+<div class="container">
+  <h3>Riwayat Transaksi</h3>
+  <p><button class="btn btn-sm btn-secondary" onclick="clearAll()">Hapus Semua</button></p>
+  <div id="list"></div>
+</div>
+
+<script>
+function _getTx(){ return JSON.parse(localStorage.getItem('transactions')||'[]'); }
+function render(){
+  const list = _getTx();
+  if (!list.length) { document.getElementById('list').innerHTML = '<div class="alert alert-info">Belum ada transaksi.</div>'; return; }
+  const rows = list.map(t=>{
+    const date = new Date(t.createdAt).toLocaleString();
+    return `<div class="card mb-2"><div class="card-body">
+      <div class="d-flex justify-content-between">
+        <div>
+          <strong>${t.label || 'Topup'}</strong><br>
+          <small>${t.method?.toUpperCase() || '-'}</small>
+        </div>
+        <div class="text-end">
+          Rp ${Number(t.amount).toLocaleString('id-ID')}<br>
+          <span class="badge ${t.status==='paid'?'bg-success':'bg-warning text-dark'}">${t.status}</span>
+        </div>
+      </div>
+      <div class="mt-2 text-muted"><small>ID: ${t.id} — ${date}</small></div>
+    </div></div>`;
+  }).join('');
+  document.getElementById('list').innerHTML = rows;
+}
+function clearAll(){ if(!confirm('Hapus semua riwayat?')) return; localStorage.removeItem('transactions'); render(); }
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GGPR - Topup Game Terpercaya</title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            background: rgba(252, 252, 252, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(253, 253, 253, 0.4);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #000000 !important;
+            font-size: 1.5rem;
+        }
+
+        .navbar-brand i { color: #005eff; }
+
+        .offcanvas {
+            background: linear-gradient(135deg,#000000,#000000);
+            color: #fff;
+            height: 100vh;            /* pastikan penuh layar */
+        }
+        .offcanvas-body {
+            overflow-y: auto; /* agar menu bisa discroll jika panjang */
+            -webkit-overflow-scrolling: touch;
+            max-height: calc(100vh - 56px); /* sesuaikan untuk header */
+            padding-bottom: 1rem;
+        }
+
+        .nav-link { color: #fff !important; }
+
+        .navbar 
+        {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgb(0, 0, 0);
+            border-bottom: 2px solid #000000;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #000000 !important;
+            font-size: 1.5rem;
+        }
+        .navbar-brand i {
+            color: #3744ff;
+        }
+        .offcanvas {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            color: #fff;
+            overflow: hidden;
+        }
+        .offcanvas-title {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .nav-link {
+            color: #fff !important;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #e9e9e9 !important;
+        }
+        .dropdown-menu {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #f18c8c;
+        }
+        .dropdown-item {
+            color: #fffbfb;
+            transition: background 0.3s ease;
+        }
+        .dropdown-item:hover {
+            background: #000000;
+            color: #ff0000;
+        }
+        .btn-danger {
+            background: #ff0000;
+            border: none;
+            transition: background 0.3s ease;
+        }
+        .btn-danger:hover {
+            background: #000000;
+        }
+
+        
+
+        /* ================= HERO ================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* buat konten berada di atas */
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding-top: 6rem; /* sesuaikan jarak dari atas */
+            background: url('clove/clove.png') center / cover no-repeat;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(124,58,237,.3), rgba(0,0,0,.75));
+            z-index: 1;
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 2;
+            font-size: 4rem;
+            font-weight: 700;
+            text-shadow:
+                0 0 15px #c084fc,
+                0 0 35px #7c3aed,
+                0 0 80px rgba(124,58,237,.8);
+            animation: fadeUp 1.5s ease;
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 2;
+            font-size: 1.6rem;
+            margin-top: .5rem;
+            color: #e9d5ff;
+            letter-spacing: 2px;
+            animation: fadeUp 2s ease;
+        }
+
+        /* ================= PRODUK ================= */
+        .produk-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg,#0b0615,#120825);
+        }
+
+        .produk-section h1 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ffffff; /* putih */
+            text-shadow: 0 0 20px rgba(255,255,255,0.15);
+        }
+
+        .produk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .produk {
+            background: linear-gradient(135deg,#1e1b4b,#312e81);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .3s;
+            box-shadow: 0 15px 40px rgba(0,0,0,.6);
+        }
+
+        .produk:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(124,58,237,.7);
+        }
+
+        .produk img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .produk h2 {
+            padding: 1rem;
+            text-align: center;
+            background: rgba(0,0,0,.5);
+        }
+
+        /* ================= ANIMASI ================= */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width:768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar bg-body-tertiary fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand">GGPR<i class="bi bi-patch-check-fill"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">GGPR<i class="bi bi-patch-check-fill"></i></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#produk" id="offcanvas-game-link">Game</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Another
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="login.html">Login</a></li>
+              <li><a class="dropdown-item" href="history.html">History</a></li>
+              <li><a class="dropdown-item" onclick="redirWhatsapp()">CS</a></li>
+              <li>
+              <hr class="dropdown-divider">
+              </li>  
+              <li>
+                  <button onclick="logoutUser()" class="btn btn-danger">Logout</button>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>  
+  </div>
+</nav>
+
+<section class="hero" id="topup">
+    <h1 id="welcome"></h1>
+    <p>Your trusted gaming partner</p>
+</section>
+
+<section class="produk-section" id="produk">
+    <h1>Produk Populer</h1>
+    <div class="produk-grid">
+        <div class="produk">
+            <a href="MLTopup.html" data-requires-login="true"><img src="assets/mobileLegend.jpg"></a>
+            <h2>Mobile Legends</h2>
+        </div>
+        <div class="produk">
+            <a href="ValorantTopup.html" data-requires-login="true"><img src="assets/valorant.jpg"></a>
+            <h2>Valorant</h2>
+        </div>
+        <div class="produk">
+            <a href="RobloxTopup.html" data-requires-login="true"><img src="assets/roblox.jpg"></a>
+            <h2>Roblox</h2>
+        </div>
+    </div>
+</section>
+
+<script>
+const username = localStorage.getItem("loggedInUser");
+document.getElementById("welcome").textContent = username ? `Welcome, ${username}` : "Welcome";
+
+function logoutUser() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+}
+
+// Intercept clicks on links that require login.
+document.querySelectorAll('a[data-requires-login="true"]').forEach(a => {
+    a.addEventListener('click', function(e){
+        if (!localStorage.getItem("loggedInUser")) {
+            e.preventDefault();
+            alert("Harap login terlebih dahulu");
+            window.location.href = "login.html";
+        }
+    });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+
+<script>
+// smooth-scroll ke #produk dari menu offcanvas dan tutup offcanvas
+document.getElementById('offcanvas-game-link')?.addEventListener('click', function(e){
+  e.preventDefault();
+  const target = document.getElementById('produk');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const off = document.getElementById('offcanvasNavbar');
+  if (off) {
+    const instance = bootstrap.Offcanvas.getInstance(off) || new bootstrap.Offcanvas(off);
+    instance.hide();
+  }
+});
+</script>
+
+</body>
+</html>
